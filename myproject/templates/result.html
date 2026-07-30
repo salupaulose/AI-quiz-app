@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+</head>
+<body>
+<form method="POST" action="/score/">
+    {% csrf_token %}
+
+    {% for q in questions %}
+
+    <h3>{{ q.question }}</h3>
+
+    <input type="radio" name="q{{ forloop.counter }}" value="A">
+    {{ q.option_a }}<br>
+
+    <input type="radio" name="q{{ forloop.counter }}" value="B">
+    {{ q.option_b }}<br>
+
+    <input type="radio" name="q{{ forloop.counter }}" value="C">
+    {{ q.option_c }}<br>
+
+    <input type="radio" name="q{{ forloop.counter }}" value="D">
+    {{ q.option_d }}<br><br>
+
+    {% endfor %}
+
+    <button type="submit">Submit Quiz</button>
+</form>
+</body>
+</html>
